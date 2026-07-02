@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "export_time": "2026-07-03T02:44:15.470588",
+    "total_steps": 1,
+    "intersections": 4
+  },
+  "simulation_data": [
+    {
+      "timestamp": "2026-07-03T02:43:09.998182",
+      "step": 1,
+      "state": [
+        [
+          11,
+          14,
+          14,
+          19
+        ],
+        [
+          6,
+          9,
+          14,
+          13
+        ],
+        [
+          12,
+          3,
+          5,
+          5
+        ],
+        [
+          11,
+          13,
+          18,
+          14
+        ]
+      ],
+      "signals": [
+        "NS",
+        "NS",
+        "NS",
+        "NS"
+      ],
+      "signal_timings": [
+        {
+          "intersection": 1,
+          "state": "NS",
+          "time_remaining": 29
+        },
+        {
+          "intersection": 2,
+          "state": "NS",
+          "time_remaining": 29
+        },
+        {
+          "intersection": 3,
+          "state": "NS",
+          "time_remaining": 29
+        },
+        {
+          "intersection": 4,
+          "state": "NS",
+          "time_remaining": 29
+        }
+      ],
+      "reward": 189.5,
+      "metrics": {
+        "total_vehicles": 181.0,
+        "vehicles_passed": 24.0,
+        "average_queue_length": 11.3125,
+        "max_queue_length": 19.0,
+        "average_wait_time": 4.208333333333333,
+        "efficiency": 100.0,
+        "time_step": 1.0
+      },
+      "done": false
+    }
+  ],
+  "summary": {
+    "total_vehicles": 181,
+    "vehicles_passed": 24,
+    "average_queue_length": 11.3125,
+    "max_queue_length": 19,
+    "average_wait_time": 4.208333333333333,
+    "efficiency": 100,
+    "time_step": 1
+  }
+}

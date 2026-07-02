@@ -1,0 +1,58 @@
+====================================================================
+    🚦 AI TRAFFIC SIGNAL OPTIMIZATION - QUICK START GUIDE 🚦
+====================================================================
+
+STEP 1: Install Dependencies
+-----------------------------
+Open Command Prompt in this folder and run:
+
+    pip install -r requirements.txt
+
+Wait for installation to complete (2-3 minutes)
+
+STEP 2: Train AI Models
+------------------------
+Run this command:
+
+    python train_models.py
+
+This trains the AI models (takes 5-10 minutes)
+You'll see progress updates for DQN and LSTM training
+
+STEP 3: Start the Application
+------------------------------
+Run this command:
+
+    python app.py
+
+Wait until you see:
+    "🌐 Server running on http://localhost:5000"
+
+STEP 4: Open Your Browser
+--------------------------
+Go to: http://localhost:5000
+
+STEP 5: Use the System
+-----------------------
+1. Click "▶ Start Simulation" button
+2. Watch the AI optimize traffic in real-time!
+3. See live stats, charts, and traffic flow
+4. Click "⏸ Stop Simulation" to pause
+5. Click "↻ Reset" to start fresh
+
+====================================================================
+                       ENJOY YOUR AI PROJECT! 🎉
+====================================================================
+
+TROUBLESHOOTING:
+- If pip doesn't work, try: python -m pip install -r requirements.txt
+- If port 5000 is busy, change PORT in config.py
+- Make sure Python 3.8+ is installed
+
+PROJECT FEATURES:
+✅ Deep Q-Network (DQN) for AI optimization
+✅ LSTM for traffic prediction
+✅ Real-time visualization dashboard
+✅ 4 intersections with live traffic
+✅ Beautiful, interactive UI
+✅ Performance metrics & analytics

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Traffic Signal Optimization System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='animation.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="traffic-icon">🚦</span>
+                <h1>AI Traffic Signal Optimization</h1>
+            </div>
+            <div class="status-badge" id="statusBadge">
+                <span class="status-dot"></span>
+                <span>Ready</span>
+            </div>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <button id="startBtn" class="btn btn-primary">
+                <span class="btn-icon">▶</span> Start Simulation
+            </button>
+            <button id="stopBtn" class="btn btn-danger" disabled>
+                <span class="btn-icon">⏸</span> Stop Simulation
+            </button>
+            <button id="resetBtn" class="btn btn-secondary">
+                <span class="btn-icon">↻</span> Reset
+            </button>
+            <button id="exportJsonBtn" class="btn btn-secondary">
+                <span class="btn-icon">💾</span> Export JSON
+            </button>
+            <button id="exportCsvBtn" class="btn btn-secondary">
+                <span class="btn-icon">📊</span> Export CSV
+            </button>
+        </div>
+
+        <!-- Animated Traffic Visualization -->
+        <div class="traffic-animation-container">
+            <h3 style="color: white; margin-bottom: 15px;">🚗 Live Traffic Animation</h3>
+            <div class="intersection-canvas" id="trafficCanvas">
+                <div class="speed-control">
+                    <label>Animation Speed</label>
+                    <input type="range" id="speedSlider" min="0.5" max="3" step="0.5" value="1">
+                    <span id="speedValue">1x</span>
+                </div>
+            </div>
+            <div class="animation-info">
+                <div class="info-item">
+                    <span class="legend-icon">🚗</span>
+                    <span>Cars</span>
+                </div>
+                <div class="info-item">
+                    <span class="legend-icon">🚌</span>
+                    <span>Buses</span>
+                </div>
+                <div class="info-item">
+                    <span class="legend-icon">🚚</span>
+                    <span>Trucks</span>
+                </div>
+                <div class="info-item">
+                    <span class="legend-icon">🚶</span>
+                    <span>Pedestrians</span>
+                </div>
+                <div class="info-item">
+                    <span class="legend-icon">🚦</span>
+                    <span>Traffic Lights</span>
+                </div>
+                <div class="info-item">
+                    <span class="legend-icon">🌳</span>
+                    <span>Trees</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card stat-blue">
+                <div class="stat-icon">🚗</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="totalVehicles">0</div>
+                    <div class="stat-label">Total Vehicles</div>
+                </div>
+            </div>
+            <div class="stat-card stat-green">
+                <div class="stat-icon">✓</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="vehiclesPassed">0</div>
+                    <div class="stat-label">Vehicles Passed</div>
+                </div>
+            </div>
+            <div class="stat-card stat-orange">
+                <div class="stat-icon">⏱</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="avgWaitTime">0s</div>
+                    <div class="stat-label">Avg Wait Time</div>
+                </div>
+            </div>
+            <div class="stat-card stat-purple">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="efficiency">0%</div>
+                    <div class="stat-label">Efficiency</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Traffic Visualization -->
+        <div class="visualization-grid">
+            <div class="card">
+                <h3>🚦 Traffic Intersections</h3>
+                <div class="intersections-grid" id="intersectionsGrid"></div>
+            </div>
+
+            <div class="card">
+                <h3>🤖 AI Signal Control</h3>
+                <div id="signalTimings" class="signal-timings"></div>
+                <div class="ai-info">
+                    <p><strong>Algorithm:</strong> Q-Learning Based Optimization</p>
+                    <p><strong>Status:</strong> <span id="aiStatus">Ready</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+            <div class="card">
+                <h3>📈 Traffic Flow Over Time</h3>
+                <canvas id="trafficChart"></canvas>
+            </div>
+            <div class="card">
+                <h3>⏰ Wait Time Analysis</h3>
+                <canvas id="waitTimeChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Performance Metrics -->
+        <div class="card">
+            <h3>🎯 Performance Metrics</h3>
+            <div class="metrics-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Current</th>
+                            <th>Average</th>
+                            <th>Best</th>
+                        </tr>
+                    </thead>
+                    <tbody id="metricsTable">
+                        <tr>
+                            <td>Queue Length</td>
+                            <td id="currentQueue">-</td>
+                            <td id="avgQueue">-</td>
+                            <td id="bestQueue">-</td>
+                        </tr>
+                        <tr>
+                            <td>Throughput</td>
+                            <td id="currentThroughput">-</td>
+                            <td id="avgThroughput">-</td>
+                            <td id="bestThroughput">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='realistic-animation.css') }}">
+    <script src="{{ url_for('static', filename='realistic-traffic.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

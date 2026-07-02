@@ -1,0 +1,97 @@
+====================================================================
+         HOW TO RUN IN WINDOWS TERMINAL (CMD)
+====================================================================
+
+METHOD 1: AUTOMATIC (EASIEST) ⭐
+--------------------------------
+1. Double-click "run.bat" file in File Explorer
+   OR
+2. Open Command Prompt and type:
+   run.bat
+
+This will automatically:
+- Install all packages
+- Train the AI models
+- Start the server
+- Open at http://localhost:5000
+
+
+METHOD 2: MANUAL (STEP BY STEP)
+---------------------------------
+
+STEP 1 - Open Command Prompt:
+   • Press Windows Key + R
+   • Type: cmd
+   • Press Enter
+
+STEP 2 - Navigate to project folder:
+   cd C:\Users\Ujjwa\OneDrive\Desktop\trafficsignal
+
+STEP 3 - Install packages:
+   pip install -r requirements.txt
+   
+   (Wait for installation to complete)
+
+STEP 4 - Train AI models:
+   python train_models.py
+   
+   (Wait 5-10 minutes for training)
+
+STEP 5 - Start the server:
+   python app.py
+
+STEP 6 - Open browser:
+   Go to: http://localhost:5000
+
+STEP 7 - Use the system:
+   Click "Start Simulation" button!
+
+
+TROUBLESHOOTING:
+----------------
+❌ "pip is not recognized"
+   Try: python -m pip install -r requirements.txt
+
+❌ "python is not recognized"
+   Install Python from python.org (version 3.8+)
+   Make sure to check "Add Python to PATH" during installation
+
+❌ Port 5000 already in use
+   Open config.py and change PORT = 5000 to PORT = 5001
+
+❌ Module not found errors
+   Make sure Step 3 completed without errors
+
+
+COMMANDS SUMMARY:
+-----------------
+pip install -r requirements.txt    <- Install packages
+python train_models.py             <- Train AI models  
+python app.py                      <- Start server
+
+
+WHAT YOU'LL SEE IN TERMINAL:
+-----------------------------
+When training models:
+  🚀 Training DQN Agent...
+  Episode 1/100 | Reward: 1250.50
+  ...
+  ✅ DQN Training Complete!
+
+When starting server:
+  🚦 Starting AI Traffic Signal Optimization System...
+  ✅ DQN model loaded
+  ✅ LSTM model loaded
+  🌐 Server running on http://localhost:5000
+
+
+KEYBOARD SHORTCUTS:
+-------------------
+Ctrl + C        = Stop the server
+Arrow Up        = Previous command
+Tab            = Auto-complete paths
+
+
+====================================================================
+                    READY TO START! 🚀
+====================================================================
